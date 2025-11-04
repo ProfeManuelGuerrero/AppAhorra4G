@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Diseño.css">
+    <title>Simula tu ahorro</title>
+</head>
+<body class="body">
+    
+    <form id="formulario">
+        <h1>SIMULA TU AHORRO A PLAZO FIJO</h1>
+
+        <!--  -->
+        <label for="Monto">Ingrese su monto:</label>
+        <input type="text" id="Monto" name="Monto" placeholder="$ Ej: 500000">
+
+        <label for="interes">Ingrese su tasa de interés:</label>
+        <input type="text" id="interes" name="interes" placeholder="% Ej: 5">
+
+        <!--  -->
+        <label for="plazo">Plazo y tiempo:</label>
+        <div class="plazo-tiempo">
+            <select name="plazo" id="plazo">
+                <option value="seleccione">Seleccione plazo</option>
+                <option value="diario">Diario</option>
+                <option value="mensual">Mensual</option>
+                <option value="anual">Anual</option>
+            </select>
+            <input type="text" id="tiempo" name="tiempo" placeholder="Ej: 12 meses">
+        </div>
+
+
+        <button id="simular" name="simular">Simular</button>
+
+        <!--  -->
+        <div id="resultado"></div>
+    </form>
+
+<button id="robot-btn">🤖 ¡Presiona Aquí!</button>
+
+<!-- Ventana de tips mejorada -->
+    <div id="robot-tips">
+        <button id="cerrar-tips">×</button>
+        
+        <!-- Navegación por pestañas -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="tutorial">📖 Tutorial</button>
+            <button class="tab-btn" data-tab="tips">💡 Tips</button>
+            <button class="tab-btn" data-tab="videos">🎥 Videos</button>
+        </div>
+
+        <!-- Contenido Tutorial -->
+        <div id="tutorial" class="tab-content active">
+            <h3>¿Cómo usar el simulador?</h3>
+            
+            <div class="tutorial-section">
+                <h4>1️⃣ Monto inicial</h4>
+                <p>Ingresa la cantidad de dinero que deseas invertir. Ejemplo: <strong>500.000</strong> </p>
+            </div>
+
+            <div class="tutorial-section">
+                <h4>2️⃣ Tasa de interés</h4>
+                <p>Es el porcentaje anual que te pagará el banco. Puedes consultarlo en:</p>
+                <ul class="small-list">
+                    <li>🏦 Sitio web de tu banco</li>
+                    <li>📱 App móvil bancaria</li>
+                    <li>☎️ Llamando a tu ejecutivo</li>
+                </ul>
+                <p><strong>Ejemplo:</strong> Si dice "5% anual", ingresa <strong>5</strong></p>
+            </div>
+
+            <div class="tutorial-section">
+                <h4>3️⃣ Plazo y tiempo</h4>
+                <p><strong>Plazo:</strong> Selecciona la unidad de tiempo</p>
+                <p><strong>Tiempo:</strong> Ingresa el número de períodos</p>
+                <div class="ejemplo-box">
+                    <strong>Ejemplos:</strong><br>
+                    • Plazo: Mensual → Tiempo: 12 (un año)<br>
+                    • Plazo: Anual → Tiempo: 3 (tres años)<br>
+                    • Plazo: Diario → Tiempo: 365 (un año)
+                </div>
+            </div>
+
+            <div class="tutorial-section">
+                <h4>💰 Interpretando resultados</h4>
+                <p><strong>Ganancia Total:</strong> Dinero que ganarás por intereses</p>
+                <p><strong>Monto Final:</strong> Tu inversión inicial + ganancias</p>
+            </div>
+        </div>
+
+        <!-- Contenido Tips -->
+        <div id="tips" class="tab-content">
+            <h3>Tips para ahorrar mejor</h3>
+            
+            <div class="tip-category">
+                <h4>🎯 Reglas de Oro</h4>
+                <ul>
+                    <li>📊 <strong>Regla 50/30/20:</strong> 50% necesidades, 30% gustos, 20% ahorro</li>
+                    <li>⏰ <strong>Págate primero:</strong> Ahorra apenas recibas tu sueldo</li>
+                    <li>🎯 <strong>Meta SMART:</strong> Define objetivos específicos y medibles</li>
+                    <li>📝 <strong>Presupuesto mensual:</strong> Registra todos tus gastos</li>
+                </ul>
+            </div>
+
+            <div class="tip-category">
+                <h4>💸 Evita estos gastos</h4>
+                <ul>
+                    <li>☕ Cafés y snacks diarios (gasto hormiga)</li>
+                    <li>🛒 Compras impulsivas sin lista</li>
+                    <li>💳 Deudas de tarjetas con intereses altos</li>
+                    <li>📺 Suscripciones que no usas</li>
+                </ul>
+            </div>
+
+            <div class="tip-category">
+                <h4>✅ Hábitos inteligentes</h4>
+                <ul>
+                    <li>🏪 Compara precios antes de comprar</li>
+                    <li>🍽️ Cocina en casa en vez de pedir delivery</li>
+                    <li>🚶 Usa transporte público cuando sea posible</li>
+                    <li>💡 Ahorra energía (luz, agua, gas)</li>
+                    <li>📱 Aprovecha descuentos y ofertas reales</li>
+                </ul>
+            </div>
+
+            <div class="tip-category">
+                <h4>🚀 Nivel avanzado</h4>
+                <ul>
+                    <li>📈 Diversifica tus inversiones</li>
+                    <li>🏦 Compara tasas entre diferentes bancos</li>
+                    <li>💰 Crea un fondo de emergencia (3-6 meses de gastos)</li>
+                    <li>📚 Edúcate sobre finanzas personales</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contenido Videos -->
+        <div id="videos" class="tab-content">
+            <h3>📺 Recursos de aprendizaje</h3>
+            
+            <div class="video-section">
+                <h4>Videos recomendados</h4>
+                
+                <div class="video-link">
+                    <span class="video-emoji">🎓</span>
+                    <div>
+                        <strong>Finanzas Personales Básicas</strong>
+                        <a href="https://www.youtube.com/results?search_query=finanzas+personales+para+principiantes" target="_blank">
+                            Ver en YouTube →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-link">
+                    <span class="video-emoji">💰</span>
+                    <div>
+                        <strong>Cómo Ahorrar Dinero Efectivamente</strong>
+                        <a href="https://www.youtube.com/results?search_query=como+ahorrar+dinero+metodos" target="_blank">
+                            Ver en YouTube →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-link">
+                    <span class="video-emoji">📊</span>
+                    <div>
+                        <strong>Inversiones para Principiantes</strong>
+                        <a href="https://www.youtube.com/results?search_query=inversiones+para+principiantes" target="_blank">
+                            Ver en YouTube →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-link">
+                    <span class="video-emoji">🏦</span>
+                    <div>
+                        <strong>Interés Simple vs Compuesto</strong>
+                        <a href="https://www.youtube.com/results?search_query=interes+simple+compuesto+explicacion" target="_blank">
+                            Ver en YouTube →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-section">
+                <h4>📚 Sitios web útiles</h4>
+                
+                <div class="video-link">
+                    <span class="video-emoji">🌐</span>
+                    <div>
+                        <strong>Sernac - Educación Financiera</strong>
+                        <a href="https://www.sernac.cl/educacion-financiera/" target="_blank">
+                            Visitar sitio →
+                        </a>
+                    </div>
+                </div>
+
+                <div class="video-link">
+                    <span class="video-emoji">📖</span>
+                    <div>
+                        <strong>Banco Central - Finanzas</strong>
+                        <a href="https://www.bcentral.cl/educacion-financiera" target="_blank">
+                            Visitar sitio →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="motivacion-box">
+                <strong>💪 Recuerda:</strong> El conocimiento es poder. Mientras más aprendas sobre finanzas, mejores decisiones tomarás con tu dinero.
+            </div>
+        </div>
+    </div>
+
+
+    <script src="Script.js"></script>
+</body>
+</html>
